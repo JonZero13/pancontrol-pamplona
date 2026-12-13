@@ -1,0 +1,25 @@
+name: CI PanControl Pamplona
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v5
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar sintaxis (Compilacion estatica)
+        run: python -m py_compile productos.py inventario.py pedidos.py interfaz.py main.py
+
+      - name: Ejecutar suite de pruebas unitarias
+        run: python -m unittest discover -s tests -v
